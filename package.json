@@ -1,0 +1,10 @@
+{
+  "name": "umut-workspace-mobile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dev": "node scripts/dev-files.mjs",
+    "build": "node scripts/build-files.mjs"
+  }
+}

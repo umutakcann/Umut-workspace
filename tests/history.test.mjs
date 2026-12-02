@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {blank,validate,stageBase} from '../dist/data.js';
+import {mergeProjectHistory} from '../dist/project-history.js';
+import {historyRows} from '../dist/project-history-data.js';
+test('Full history is valid and proposals are not completed',()=>{const {data}=mergeProjectHistory(blank());validate(data);assert.equal(data.stages.length,69);for(const s of data.stages.filter(s=>s.historyKey?.match(/^velora:s(39|4[0-6])$/)))assert.equal(s.status,'planned');assert.equal(data.stages.filter(s=>s.historyKey?.startsWith('velora:')).length,46);});
+test('History migration is repeatable and preserves user edits',()=>{const d=mergeProjectHistory(blank()).data;d.stages[0].evidence='Kişisel not';d.tasks[0].status='done';const again=mergeProjectHistory(d);assert.deepEqual(again.data,d);assert.equal(again.changed,false);});
+test('Existing sprint notes, status and links survive historical enrichment',()=>{const d=blank(),s={...stageBase(d.projects[0].id),title:'Sprint 1',summary:'Benim kapsamım',status:'doing',progress:33,chatUrl:'https://example.com/chat'};d.stages.push(s);const out=mergeProjectHistory(d).data.stages.find(x=>x.id===s.id);for(const key of ['summary','status','progress','chatUrl'])assert.equal(out[key],s[key]);assert.ok(out.historyRecord);});
+test('Ambiguous project names are not populated by guessing',()=>{const d=blank();d.projects.push({...d.projects[0],id:crypto.randomUUID()});const r=mergeProjectHistory(d).data;assert.equal(r.stages.filter(s=>d.projects.filter(p=>p.name.includes('Velora')).some(p=>p.id===s.projectId)).length,0);});
+test('Every historical stage carries provenance and no future completion claim',()=>{for(const r of historyRows){assert.ok(r.evidence);assert.ok(r.label);if(r.project==='velora'&&r.order>38)assert.equal(r.status,'planned');}});

@@ -1,0 +1,14 @@
+Indie Founder - 2 Aralık 2026 kullanıcı paylaşımı
+Kaynak: Sohbete yapıştırılan yol haritası özeti. Orijinal IndieFounder_Yol_Haritasi_v2.md ve .pdf bu aktarımda bulunamadı.
+30 Kasım brief’i v0.5.0’ı anlatıyor. Kullanıcı paylaşımına göre 1 Aralık’ta S05 Unity’de açılıp düzeltildi; S06 ve plan dışı Founder OS uygulandı. S01-S07 uygulandı olarak bildiriliyor.
+41/41 test sonucu yalnız S06 mobilya ve Founder OS için bildirildi. Ham test çıktısı ve ekran görüntüleri bu aktarımda incelenmedi. Bu sonuç diğer sprintlerin beş kabul kapısının kapandığı anlamına gelmez. S01-S05 kabul listesi kısmen yapıldı; tamamı tek raporda koşulmadı.
+Yeni Unity doğrulaması yok; PC bağlı değil. Oda geçici, karakterler yer tutucu. Final_Art_Target ile büyük görsel fark var.
+Her sprintin kabul kapıları: fonksiyon, görsel, oynanış, ekonomi, performans.
+GTX 1650 ve RTX 5060 Ti için Low/High/Ultra kalite profilleri taslak; ölçümle ayarlanacak. FPS veya cihaz kabulü doğrulanmadı.
+Onay bekleyen A: Paralel Sanat Hattı; hedef kalitede tek oda ve gerçek kurucu karakter.
+Onay bekleyen B: S06’dan kalan duvar, kapı, zemin işlerini S21 ofis genişletmesine taşı.
+Onay bekleyen C: Founder OS’u koru; Ana Hedefler, aktif proje kartı ve 1x/2x hız kontrolü ekle.
+Sonraki iş: S01-S05 resmi kabul turu. Brief §08 maddelerini temiz profil ve eski kayıtla çalıştır; gerçek ekran görüntüsü ve log ile raporla.
+S01-S07 kabulünü Unity Test Framework’e bağla; GTX 1650 Low profilde ölç; tek odalık görsel dikey kesiti telefonda doğrula; sonuçları raporla; sonra S08.
+Kanıt hedefleri: gerçek kayıt dosyaları, Unity Console logları, Profiler/Frame Debugger ölçümleri, ekonomi simülasyonu, Git etiketi ve oyunu görmemiş 5 oyuncuyla kapalı test.
+ComfyUI - Blender - Unity sanat hattı önerildi; uygulanmış sayılmaz.

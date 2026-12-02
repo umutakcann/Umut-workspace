@@ -1,0 +1,16 @@
+Workspace Word Arcade — content provenance
+
+Vocabulary definitions, Turkish translations, examples and collocations adapted from:
+https://github.com/ciwga/Oxford3000_Vocab
+Copyright (c) 2024 Mustafa D. MIT. Full notice: vocabulary-MIT.txt.
+The upstream author describes the expanded content as GPT-4 generated. This app corrects selected common-word gloss/example mismatches and adds original function-word entries. This is not an official Oxford product, CEFR assessment or independently certified dictionary. Each card teaches one use; words may have other meanings.
+
+Ordering is adapted from Hermit Dave's FrequencyWords 2018 English 50k list, based on OpenSubtitles2018:
+https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/en/en_50k.txt
+https://github.com/hermitdave/FrequencyWords
+FrequencyWords content: CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0/
+Changes: intersection with vocabulary entries, normalization, deduplication, selection of 2,000 entries, Turkish gloss corrections, pack assignment. This derived vocabulary-data.js is distributed under CC BY-SA 4.0; the MIT notice for the vocabulary source is retained. Application code is separate.
+
+Selection is frequency-prioritized within available teaching entries, not the absolute top 2,000 tokens of all everyday English. Subtitles include dramatic and formal contexts. Study-pack numbers are not CEFR levels.
+
+Daily phrase cards and game implementation are original material created for this application.
