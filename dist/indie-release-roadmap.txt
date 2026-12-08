@@ -1,0 +1,833 @@
+MIGHTHAWK STUDIOS
+
+
+Indie Founder
+Yayına Hazırlık Yol Haritası
+S10 → S24 · v0.9.1'den 1.0.0 yayınına kadar uygulanacak sprint planı, rakip analizi,
+kurallar, kabul kriterleri ve yayın kontrol listeleri.
+
+
+
+Sürüm                    Tarih                 Hedef yayınlar
+
+Yol haritası v1.0        4 Aralık 2026         Android 4 Mayıs 2027 · Steam 18 Mayıs 2027 · iOS 1 Haziran 2027
+
+
+
+Bu belge harfiyen uygulanmak üzere yazıldı. Her sprintin "bitti" sayılması, o sprintteki tüm kabul kriterlerinin
+gerçek testle işaretlenmesine bağlıdır.
+
+ 1. Özet
+ Indie Founder bugün oynanabilir bir prototip (v0.9.1). Yayına kadar 15 sprint kaldı: 12 geliştirme
+ sprinti ve 3 yayın sprinti. Haftada 10–20 saatlik çalışma temposuyla Android yayını 4 Mayıs 2027,
+ Steam 18 Mayıs 2027, iOS 1 Haziran 2027 hedefleniyor.
+ Plan üç kaynağa dayanıyor:
+  • Rakip oyuncu yorumları: Game Dev Story, Game Dev Tycoon, Mad Games Tycoon 2, Tuber
+     Simulator, Game Dev Studio, Startup Company ve mobil idle tycoon türü. Bunlardan 12
+     "yapılacak" ve 12 "yapılmayacak" kuralı çıkarıldı (bölüm 5 ve 6).
+  • Resmi mağaza kuralları: Google Play (kapalı test, hedef API, Data safety, kalite eşikleri), Steam
+     (ücret, bekleme, Coming Soon) ve Apple (Xcode 26 SDK, yaş derecelendirmesi).
+  • Oyunun kendi verisi: kod, ekonomi simülasyonu ve 3 Aralık'ta onaylanan tasarım kararları (6
+     saatlik tempo, Mentor, tek mağaza, hız butonları, kargo ve saatlik işler, günlük 5 görev).
+
+ En kritik üç bulgu:
+  • Türün en büyük şikayeti geç oyunda tekrar ve içerik bitmesi. Bu yüzden S18–S19 yayından
+     önceye alındı ve yayın sonrası güncelleme planı yapıldı.
+  • Mobil tycoon oyunlarını en çok batıran şey zorunlu reklam ve reklama bağlı enerji sistemi.
+     Indie Founder'da ikisi de hiç olmayacak.
+  • Yeni kişisel Google Play hesaplarında yayından önce 12 testçiyle 14 gün kapalı test şart.
+     Testçi toplama S18'de başlıyor.
+
+
+
+
+
+
+ 2. Bu belge nasıl uygulanır
+ Aşağıdaki kurallar her sprint için geçerlidir. Bir kural çiğnenirse sprint bitmiş sayılmaz.
+
+ #          Kural
+
+ K1         Sprint sırası değişmez. Sprint ortasında yeni iş eklenmez. Yeni fikirler bölüm 12'deki "Yayın sonrası" listesine
+            yazılır.
+
+ K2         Bitti demek: tüm kabul kriterleri gerçek testle işaretlendi, derleme hatasız, Trial Run ile yeni şirket uçtan
+            uca oynandı, Android APK gerçek telefonda açıldı.
+
+ K3         Her sprint sonunda teslim: zip, değişen dosya listesi, ekran görüntüleri ya da video, git commit ve etiket
+            (örn. v0.10-S10), kısa Türkçe rapor.
+
+ K4         Test edilmeyen hiçbir şey "bitti" gösterilmez. Ölçülmeyen hiçbir sayı rapora yazılmaz.
+
+ K5         Her özellik PC ve mobilde aynı şekilde çalışır (mobil sürüm eşitliği kararı).
+
+ K6         Onaylı ekran tasarımlarına sadık kalınır. Sapma gerekirse önce sana sorulur.
+
+ K7         Denge sayıları (fiyat, XP, süre) sadece balance.json ve items.json dosyalarından değiştirilir.
+
+ K8         Her sprint başında proje yedeklenir. Kayıt dosyası formatı değişirse eski kayıtları taşıyan kod ve test yazılır.
+
+ K9         Bölüm 5 ve 6'daki kurallarla çelişen hiçbir özellik eklenmez.
+
+
+ 3. Bugünkü durum (v0.9.1)
+ Alan                         Durum
+
+ Başlangıç ekranı             Onaylı B1 tasarımına uygun, çalışıyor
+
+ Arayüz                       Founder OS (eski ikonlar). Onaylı ana ekran tasarımı henüz uygulanmadı (S10).
+
+ Tutorial                     8 adımlı v1, "Mentor" kartıyla. 6 adımlı v2 S10'da.
+
+ Oyun döngüsü                 Oyun yap, yayınla, sat, seviye atla çalışıyor. Ekonomi çok hızlı: içerik yaklaşık 43 dakikada
+                              bitiyor (simülasyon).
+
+ Karakter ve sahne            Senin Tripo + Mixamo karakterin oturuyor, sahne senin düzenin. Diğer animasyonlar yok.
+
+ Grafik                       Low / High / Ultra profilleri, kamera döndürme ve zoom çalışıyor
+
+ Mağaza ve ekip               Basit v1 sürümleri var. Onaylı tasarımlar S13 ve S16'da.
+
+ Oda genişletme               Kodda var, 3D arayüze bağlı değil (S14)
+
+ Platformlar                  Windows build çalışıyor, iOS Xcode projesi üretiliyor (Mac yok). Android APK S10'da
+                              yeniden doğrulanacak.
+
+ Teknik not                   Proje 3 Aralık'ta Unity 6000.4.5f1 ile açılıp yükseltildi. Sürüm kararı bölüm 13'te.
+
+
+
+
+
+
+ 4. Rakip analizi
+ Oyuncu yorumları ve eleştiri yazılarından derlendi. Her satır bizim bir kuralımıza dönüştü (bölüm 5 ve
+ 6).
+
+ Oyun                          Oyuncuların sevdiği                          Oyuncuların şikayet ettiği
+
+ Game Dev Story                "Bir oyun daha" bağımlılığı, sürekli artan   Yaklaşık 10 saat sonra derinlik bitiyor,
+ (Kairosoft)                   ivme, mizah ve sektör göndermeleri, sade     doğal bir bırakma noktası yok
+                               arayüz
+
+ Game Dev Tycoon               Garajdan büyük stüdyoya yolculuk.            Kısa ve tekrarlayan, zayıf tutorial.
+                               Steam'de 44.917 incelemede 95/100.           İncelemeler oyunu nasıl geliştireceğini
+                                                                            söylemiyor. Geç oyunda grind. Teknoloji
+                                                                            çok sık eskiyor.
+
+ Mad Games Tycoon 2            Derinlik, deneme-yanılmayla kombinasyon      Gerçek bir tutorial yok, internetten rehber
+                               keşfi, mizah. Çok sayıda oyun tipi (MMO,     aramak gerekiyor. Animasyonlar zayıf.
+                               F2P, devam oyunu, port). Steam 'Very
+                               Positive'.
+
+ PewDiePie's Tuber             Seslendirilmiş, eğlenceli tutorial. Oda      Oynanışın çoğu beklemek (Gamezebo:
+ Simulator                     dekorasyonu. Sadece isteğe bağlı ödüllü      'PewSnooze'). Reklam izlerken çökme.
+                               reklam, para harcamadan ilerleme.
+
+ Game Dev Studio               Game Dev Tycoon'dan daha derin sistemler Sık hata ve çökme, zamanla tekrar, az
+                               ve özelleştirme                          içerik çeşitliliği
+
+ Startup Company               Sandbox iş simülasyonu, mod desteği.         Değişkenlik ve uzun süreli çeşitlilik
+                               Steam 'Very Positive' (~5.800 inceleme).     isteyenler için sınırlı
+
+ Mobil idle tycoon türü        İlerleme hissi, yükseltmelerin tatmini       Birkaç dakikada bir zorunlu reklam.
+ (genel)                                                                    Reklama bağlı enerji sistemi. Reklam
+                                                                            kaldırma ücreti ödendikten sonra bile
+                                                                            reklam. İçerik bitince güncelleme
+                                                                            gelmemesi. Ödüllü reklamın donması.
+
+ Ortak ders: Bu türde oyuncuyu ilk saatlerde "bir oyun daha" hissi tutuyor, sonraki günlerde ise yeni hedeflerin
+ gelmesi. Türün en zayıf yanı kalıcılık; Indie Founder'ın fark yaratacağı yer burası.
+
+
+
+
+
+
+ 5. Yapılacaklar: en çok sevilenler
+ #      Kural                                                  Dayanak                                            Sprint
+
+ Y1     İlk 5–15 dakikada oyunun değeri net olacak: ilk Retention verisi: değer ilk 5–15 dakikada                 S10
+        oyun 1. dakikada yayında, ilk satış ve ilk hedef anlaşılmazsa oyuncu kayboluyor
+        görünür.
+
+ Y2     Her skor nedenini söyleyecek: alt puanlar ve           Game Dev Tycoon şikayeti: incelemeler neyin S12
+        tek cümlelik ipucu.                                    iyileştirileceğini söylemiyor
+
+ Y3     Tür ve konu kombinasyonlarını keşfetmek                Mad Games Tycoon'un en çok övülen yanı:            S11
+        ödüllendirilecek (Fikir Defteri).                      deneyerek uyumu bulmak
+
+ Y4     Gerçek, yaparak öğreten bir tutorial olacak.           MGT ve GDT'nin ortak şikayeti: zayıf ya da hiç S10
+        İnternette rehber aramak gerekmeyecek.                 olmayan tutorial
+
+ Y5     Rehber seslendirilmiş ve esprili olacak                Tuber Simulator: seslendirilmiş tutorial en        S10, S17
+        (Mentor).                                              çok beğenilen kısım
+
+ Y6     Oda dekorasyonu ve kendini ifade etme                  Tuber Simulator ve Kairosoft'un kalıcı             S13–S15
+        çekirdekte olacak.                                     çekiciliği
+
+ Y7     Geç oyunda yeni sistemler kademeli açılacak:           GDT: Ar-Ge ve konsol sistemleri tekrarı            S18–S19
+        içerik bitmeden yeni hedef gelecek.                    kırıyor, geç oyun grind'i şikayet konusu
+
+ Y8     Reklamlar sadece isteğe bağlı ve ödüllü                Tuber Simulator modeli övülüyor, zorunlu           S20
+        olacak, oyuncu para harcamadan her şeye                reklam türün en büyük şikayeti
+        ulaşacak.
+
+ Y9     Mizah ve sektör göndermeleri olacak, gerçek            Game Dev Story'nin mizahı övülüyor                 S12, S18
+        marka ve kişi adı olmayacak.
+
+ Y10    Bulut kayıt olacak, oyuncu cihaz değiştirse de         Benzer oyunlarda Steam Cloud bir satış             S20
+        devam edebilecek.                                      noktası
+
+ Y11    Kararlılık: çökme ve donma Google Play                 Game Dev Studio ve Tuber Sim: çökmeler en          S21
+        eşiklerinin yarısının altında olacak.                  büyük olumsuzluk
+
+ Y12    Yayından sonra düzenli içerik güncellemesi             İdle türü şikayeti: içerik bitince oyuncu takılı   Yayın
+        yapılacak.                                             kalıyor                                            sonrası
+
+
+
+
+
+
+ 6. Yapılmayacaklar
+ #      Yasak                                                           Neden
+
+ X1     Zorunlu (geçilemez) reklam. Hiçbir koşulda yok.                 Mobil tycoon yorumlarında 1 numaralı şikayet
+
+ X2     Enerji sistemi ya da bekleme duvarını reklamla                  "Enerji bitti, reklam izle" en çok kaldırılma
+        aşmak.                                                          sebeplerinden
+
+ X3     Reklam kaldırma satıp reklam göstermeye devam                   Ödeme yapan oyuncudan gelen öfkeli yorumlar
+        etmek.
+
+ X4     Parayla güç, premium para birimi, loot box.                     Brief kuralı ve oyuncu güveni
+
+ X5     Bekleme ağırlıklı oynanış. Beklerken yapacak bir şey Tuber Sim'e yöneltilen 'PewSnooze' eleştirisi
+        her zaman olacak.
+
+ X6     Açıklamasız skor ya da sonuç.                                   GDT şikayeti
+
+ X7     Gün sayacı ve takvim.                                           Senin kararın (3 Aralık)
+
+ X8     Kaybedilen seri ve kaçırınca ceza.                              Etik ilke, manipülatif retention yok
+
+ X9     Gerçek marka, kişi, logo ya da telifli içerik.                  Hukuki risk, mağaza reddi
+
+ X10    Test edilmemiş sürüm yayınlamak, sessizce kayıt                 İdle türünde 'güncellemeden sonra her şeyim gitti'
+        kaybetmek.                                                      yorumları
+
+ X11    Oyun sonu duvarı: içerik bitip oyuncunun boşta                  GDT ve Game Dev Story'nin ortak zayıflığı
+        kalması.
+
+ X12    Çok sık ve ani değişen pazar ya da teknoloji.                   GDT: konsollar çok sık çıkıyor, motor çıkar çıkmaz
+                                                                        eskiyor
+
+
+
+
+
+
+ 7. Takvim
+
+
+
+
+ Sprint      Konu                                                       Süre        Başlangıç     Bitiş
+
+ S10         Ana ekran v2 + Tutorial v2                                 1.5 hafta   7 Ara 2026    16 Ara 2026
+
+ S11         Ekonomi v2 + Fan + Fikir Defteri                           1.5 hafta   17 Ara 2026   26 Ara 2026
+
+ S12         Studio IDE v2 + Oyun çıkışı ekranı                         1.5 hafta   27 Ara 2026   5 Oca 2027
+
+ S13         Mağaza v2 + Kargo siparişleri                              1.5 hafta   6 Oca 2027    15 Oca 2027
+
+ S14         Office: genişletme + taşınma                               1.5 hafta   16 Oca 2027   25 Oca 2027
+
+ S15         Oda tasarım modu                                           1.5 hafta   26 Oca 2027   4 Şub 2027
+
+ S16         Talent, saatlik işler, görevler                            1.5 hafta   5 Şub 2027    14 Şub 2027
+
+ S17         Sanat, animasyon, ses, seslendirme                         2 hafta     15 Şub 2027   28 Şub 2027
+
+ S18         Pazar döngüsü + Inbox hikayesi                             1.5 hafta   1 Mar 2027    10 Mar 2027
+
+ S19         Şirket yönetimi + rakipler                                 1.5 hafta   11 Mar 2027   20 Mar 2027
+
+ S20         Gelir modeli, gizlilik, bulut kayıt                        1.5 hafta   21 Mar 2027   30 Mar 2027
+
+ S21         Kalite, performans, playtest                               2 hafta     31 Mar 2027   13 Nis 2027
+
+ S22         Google Play yayını (Android)                               3 hafta     14 Nis 2027   4 May 2027
+
+ S23         Steam yayını (PC)                                          2 hafta     5 May 2027    18 May 2027
+
+ S24         App Store yayını (iOS)                                     2 hafta     19 May 2027   1 Haz 2027
+ Takvim haftada 10–20 saatlik çalışmaya göre hesaplandı. Bir sprint uzarsa sonraki tarihler kayar; yayın
+ sprintlerindeki bekleme süreleri (Google 14 gün, Steam 30 gün ve 2 hafta) kısaltılamaz.
+
+
+
+
+
+
+ 8. Sprint planı
+ Her sprint için amaç, yapılacaklar, kabul kriterleri (☐), uyduğu kurallar ve teslim edilecekler.
+
+ S10 — Ana ekran v2 + Tutorial v2                                                       7 Ara 2026 – 16 Ara 2026
+
+ Amaç: Oyuncu ilk 4 dakikada ilk oyununu yayınlasın ve neden tekrar oynayacağını görsün.
+
+ Yapılacaklar
+  1. Onaylı ana ekran düzeni: üst çubuk (para, itibar 0–100, fan, ekip x/y, ayarlar), solda Main Goals
+     ve Active Project kartları, altta 8 uygulamalı Founder OS çubuğu, sağ altta duraklat / 1x / 2x / 3x.
+  2. Uygulama adları: Studio IDE, Talent, Office, Shop, Research, Bank, Inbox, Company. Research ve
+     Company bu sprintte boş kabuk olarak gelir, içerikleri S11 ve S19'da.
+  3. Mentor rehber kartı: portre, isim, metin, Next, Skip, "1/6" sayacı ve vurgulanan butona ok.
+  4. 6 adımlı çekirdek tur (plan dokümanındaki tablo). Replikler Mentor'un ağzından yeniden yazılır.
+     Her adım için ses dosyası yuvası: Resources/VO/tut_01…06. Dosya yoksa replik sessiz, altyazılı
+     oynar.
+  5. Kodlama sırasında karakterin üstünde "Coding… %62" baloncuğu.
+  6. Mini rehber altyapısı: tetikleyici, bir kez gösterim, sıra, Ayarlar'da Tips On/Off.
+  7. Cihaz içi olay kaydı (kişisel veri yok): tut_step_start / tut_step_done, first_publish, session_start /
+     session_end.
+  8. Ekran ölçek testi: 2532×1170, 2400×1080, 1920×1080, 2048×1536 (iPad).
+
+ Kabul kriterleri
+  ☐ Trial Run'da yeni şirket: tur 6 adımda bitiyor, 3 denemenin medyanı 4 dakikanın altında.
+  ☐ Skip ile tur her adımda kapanıyor ve bir daha açılmıyor.
+  ☐ Dört çözünürlükte hiçbir arayüz öğesi kesilmiyor (ekran görüntüleriyle).
+  ☐ Hız butonları simülasyonu 1, 2 ve 3 kat hızlandırıyor, duraklat durduruyor.
+  ☐ Olay kaydında 6 adımın başlangıç ve bitiş kayıtları var.
+  ☐ Android APK gerçek telefonda açılıyor.
+ Uyduğu kurallar: Y1, Y4, Y5 · X6 · Teslim: Zip, APK, 4 çözünürlükte ekran görüntüsü, tur videosu (GIF)
+
+
+ S11 — Ekonomi v2 + Fan + Fikir Defteri                                                17 Ara 2026 – 26 Ara 2026
+
+ Amaç: Oyunun temposu plandaki 6 saatlik hedefe otursun ve tüm denge kod açmadan
+ düzenlenebilsin.
+
+ Yapılacaklar
+  1. Tüm sabitler Resources/balance.json dosyasına taşınır: fiyatlar, XP eğrisi 240·1,55^(L−1), oyun
+     başına XP (iş × 0,6), temel satış 3,0, Coworking $4.500, Small Office $90.000, genişletme fiyatları,
+     kademe şartları. JSON bozuksa oyun varsayılan değerlerle açılır ve uyarı verir.
+  2. Fan sistemi: satılan her kopya 1 fan, skoru 7 ve üstü olan oyunlarda 1,5 fan. Üst çubukta
+     görünür.
+  3. İtibar 0–100 ölçeğine çevrilir.
+  4. Gün sayacı ve tüm "Day" yazıları kaldırılır. Kira ve maaşlar "/dk" olarak gösterilir.
+  5. Tür yorgunluğu: son 5 oyunda aynı tür ya da aynı konu varsa her tekrar −%20 satış. IDE'de uyarı
+     çıkar, örneğin "Players are getting tired of RPGs".
+  6. Research uygulaması = Fikir Defteri: denenen tür + konu kombinasyonları ızgarası (?, kötü, iyi,
+     harika). Kombinasyonlar denendikçe açılır.
+  7. Python ekonomi simülasyonu balance.json'u okuyacak şekilde güncellenir ve oyun içi ölçümle
+     karşılaştırılır.
+
+ Kabul kriterleri
+
+
+
+
+  ☐ balance.json'da bir fiyat değiştirilip oyun açılınca yeni fiyat görünüyor.
+  ☐ Simülasyon (1x): ilk yayın ≤ 1 dk, Lv 2 4–7 dk, Coworking 50–70 dk, Small Office 5,5–6,5 saat.
+  ☐ Ekranın hiçbir yerinde gün ya da takvim yok.
+  ☐ Aynı kombinasyon 3 kez üst üste yapılınca satış düşüşü ve uyarı görünüyor.
+  ☐ Fikir Defteri oyunu kapatıp açınca korunuyor.
+ Uyduğu kurallar: Y2, Y3 · X7, X12 · Teslim: Zip, simülasyon raporu (grafikli PDF), balance.json açıklama sayfası
+
+
+ S12 — Studio IDE v2 + Oyun çıkışı ekranı                                               27 Ara 2026 – 5 Oca 2027
+
+ Amaç: Oyun yapma döngüsü onaylı ekranlarla, nedenli geri bildirimle ve kutlama anıyla
+ tamamlansın.
+
+ Yapılacaklar
+  1. Onaylı IDE ekranı: New Game Planner (isim, tür, konu, platform, boyut, bütçe kaydırıcı). Tahmini
+     süre gerçek zamanla gösterilir. Beklenen skor aralığı Fikir Defteri bilgisine göre daralır.
+  2. My Games listesi, Game Stats (satış eğrisi, gelir, fan) ve Update butonu (en fazla 3 güncelleme).
+  3. Onaylı oyun çıkışı ekranı: GAME RELEASED, skor (örn. 8,6/10), Launch sales, Revenue, New Fans,
+     itibar değişimi, karakter yorumu, Continue ve konfeti.
+  4. Nedenli skor: Tasarım / Grafik / Ses / Pazar alt puanları ve tek cümlelik ipucu.
+  5. Ana ekranda Active Project kartı ve "Continue Coding" butonu.
+  6. 3 kısa, esprili, kurgusal eleştirmen yorumu (gerçek dergi adı yok).
+
+ Kabul kriterleri
+  ☐ Planlayıcıdan oyun başlatma, geliştirme, yayın ve skor kartı uçtan uca çalışıyor.
+  ☐ Tahmini süre gerçek süreyle ±%10 tutuyor (3 ölçüm).
+  ☐ Skor kartındaki ipucu en düşük alt puanı işaret ediyor.
+  ☐ Planlayıcı telefon ekranına tek sayfada sığıyor.
+ Uyduğu kurallar: Y2, Y9 · Teslim: Zip, APK, ekran görüntüleri
+
+
+ S13 — Mağaza v2 + Kargo siparişleri                                                    6 Oca 2027 – 15 Oca 2027
+
+ Amaç: Onaylı mağaza tasarımı tam katalogla çalışsın ve pahalı eşyalar kargoyla gelsin.
+
+ Yapılacaklar
+  1. Onaylı mağaza düzeni: sol kategori menüsü (Furniture [Desks, Chairs, Shelves, Sofas],
+     Decorations, Tech & Gear, Lighting, Wall & Floor, Special), All / Basic / Good / Premium filtresi,
+     sıralama, kart ızgarası, sağda detay paneli ve Featured vitrin.
+  2. Katalog verisi items.json: 14 kategorinin her biri için lansmanda 6 kademe (en az 84 eşya). 10
+     kademe hedefi yayın sonrası tamamlanır. Her eşyada isim, fiyat, seviye + fan şartı ve etkiler
+     bulunur.
+  3. Kilit kuralı: sadece bir sonraki kademe görünür ("Lv 5 · 2,500 fans"), daha ilerisi "???".
+  4. $1.000 ve üstü eşyalar kargoyla gelir: 5 dk–4 sa teslim, sipariş takibi, oyun kapalıyken de ilerler.
+     Cihaz saatini geri almaya karşı koruma olur.
+  5. Satın alma onayı. Para yetmezse ne kadar eksik olduğu yazılır.
+  6. Office Store ekranı kaldırılır (tek mağaza kararı).
+
+ Kabul kriterleri
+  ☐ 14 kategorinin hepsi açılıyor, veri dosyasında en az 84 eşya var.
+  ☐ Kilitli kartın şartı doğru yazıyor ve şart sağlanınca kilit kalkıyor.
+  ☐ Oyun kapatılıp cihaz saati 30 dk ileri alınınca kargo teslim edilmiş oluyor.
+  ☐ Cihaz saati geri alınınca kargo süresi kısalmıyor.
+ Uyduğu kurallar: Y6 · X4 · Teslim: Zip, APK, her kategoriden ekran görüntüsü
+
+
+
+
+ S14 — Office: oda genişletme + ofis taşınma                                    16 Oca 2027 – 25 Oca 2027
+
+ Amaç: Tuber Sim tarzı genişleme ve üç ofis evresi oyunun ana hedef zincirini kursun.
+
+ Yapılacaklar
+  1. Office uygulaması: oda genişletme (6 adım, fiyatlar json'da, inşaat süresi ve inşaat görseli) ve
+     ofis taşınma (Garaj → Coworking → Small Office).
+  2. Üç ofis sahnesi: senin Garaj sahnen, Coworking ve Small Office. Sahne iskeletini ben kurarım,
+     düzeni sen Unity'de yaparsın.
+  3. Small Office kapısı: 4 genişletme + $90.000 + Lv 6.
+  4. Genişletmede oda fiziksel olarak büyür. Ekip kapasitesi ve dekor sınırı artar.
+  5. Taşınma geçişi: yükleme ekranı, kayıt korunur.
+
+ Kabul kriterleri
+  ☐ 6 genişletmenin her biri görsel olarak farklı.
+  ☐ Kapı şartları eksikse buton neyin eksik olduğunu söylüyor.
+  ☐ Taşınmadan sonra kayıt hatasız yükleniyor.
+  ☐ Telefonda Low profilinde ≥ 30 fps.
+ Uyduğu kurallar: Y6, Y7 · Teslim: Zip, APK, üç ofisin ekran görüntüsü
+
+
+ S15 — Oda tasarım modu                                                           26 Oca 2027 – 4 Şub 2027
+
+ Amaç: Oyuncu odasını tamamen kendi zevkine göre düzenlesin.
+
+ Yapılacaklar
+  1. Edit room: taşı (25 cm ızgara), döndür (90° / 15°), depoya kaldır, sat (%50 iade), renk seçimi (3–4
+     seçenek), varsayılana dön.
+  2. Duvar eşyaları duvara oturur. Çakışan eşya kırmızı görünür ve bırakılamaz.
+  3. Telefon: basılı tut ve sürükle, iki parmakla döndür. PC: tıkla-sürükle, R tuşu.
+  4. Senin sahnendeki eşyalar kayıt sistemine bağlanır ve başlangıç düzeni olur.
+  5. Düzen kayıtta saklanır, karakter yürüme alanı (NavMesh) yeniden hesaplanır.
+  6. Geri al: son 10 işlem.
+
+ Kabul kriterleri
+  ☐ Düzenle, kapat, aç: düzen aynı kalıyor.
+  ☐ Çakışan eşya bırakılamıyor.
+  ☐ Karakter yeni düzende masasına ulaşıp oturabiliyor.
+  ☐ Telefon hareketleri gerçek cihazda test edildi.
+ Uyduğu kurallar: Y6 · Teslim: Zip, APK, düzenleme videosu (GIF)
+
+
+
+
+
+
+ S16 — Talent, saatlik işler, günlük görevler                                       5 Şub 2027 – 14 Şub 2027
+
+ Amaç: Oyuncunun her oturumda yapacak bir şeyi, kapattığında da dönmek için bir sebebi olsun.
+
+ Yapılacaklar
+  1. Talent: aday kartları (portre, rol, yetenek, maaş, 1 kişilik özelliği), işe alma ve çıkarma, masa
+     atama. Çalışanlar odada masalarında görünür.
+  2. Saatlik işler: 1 / 2 / 4 / 8 saatlik freelance sözleşmeler. Garajda 1, Coworking'de 2 slot. Oyun
+     kapalıyken de tamamlanır.
+  3. Günlük 5 görev (2 kolay, 2 orta, 1 zor). Yerel saatle gece yarısı yenilenir, seri yok, 5'i bitince sabit
+     XP bonusu.
+  4. "Sen yokken" raporu: gelen siparişler, biten işler, ödüller.
+  5. Bildirimler (izin verilirse): kargo geldi, iş bitti. Günde en fazla 2, saat 22:00–09:00 arası
+     gönderilmez.
+
+ Kabul kriterleri
+  ☐ Saat ileri alma testi: işler ve siparişler doğru tamamlanıyor.
+  ☐ Görev yenileme farklı saat dilimlerinde doğru çalışıyor.
+  ☐ Bildirim izni reddedilince oyun sorunsuz devam ediyor.
+  ☐ Çalışan masada çalışma animasyonu oynuyor.
+ Uyduğu kurallar: Y7 · X5, X8 · Teslim: Zip, APK, test kayıtları
+
+
+ S17 — Sanat, animasyon, ses, seslendirme                                         15 Şub 2027 – 28 Şub 2027
+
+ Amaç: Oyunun her yeri onaylı ekranlardaki kalite ve tutarlılıkta görünsün ve duyulsun.
+
+ Yapılacaklar
+  1. 3D eşyalar: ComfyUI (Z-Image → Hunyuan3D 2.1) ile tek stil rehberine göre üretilir. Lansman için
+     en az 84 model. Mobil bütçe: eşya başına ≤ 5.000 üçgen, 512–1024 doku.
+  2. Karakter animasyonları (Mixamo, senin indirmen gerekiyor): Typing, Sitting Idle, Walking,
+     Standing Idle, Victory, Drinking, Stretching.
+  3. Mentor ve 3–4 çalışan modeli (Tripo + Mixamo), aynı stilde.
+  4. Ses: arayüz tıklaması, satın alma, yayın fanfarı, kodlama ambiyansı ve 2–3 lo-fi müzik. Hepsi
+     ticari kullanıma uygun lisanslı ya da üretilmiş olur. Ses ve müzik ayrı ayrı ayarlanır.
+  5. Seslendirme: Mentor'un tutorial ve mini rehber replikleri (İngilizce, sen okuyorsun). Altyazı her
+     zaman açık.
+  6. Uygulama ikonu, final başlangıç arka planı, Mighthawk Studios logosu.
+
+ Kabul kriterleri
+  ☐ Tüm eşyalar aynı stil rehberinden (yan yana kontrol sayfası).
+  ☐ Lisansı belirsiz tek bir varlık yok (lisans listesi dosyası).
+  ☐ Mobil Low'da sahne ≤ 150.000 üçgen ve ≤ 150 draw call.
+  ☐ Ses kapatılınca hiçbir ses çalmıyor.
+ Uyduğu kurallar: Y5 · X9 · Teslim: Zip, stil rehberi PDF'i, lisans listesi
+
+
+
+
+
+
+ S18 — Pazar döngüsü + Inbox hikayesi                                                1 Mar 2027 – 10 Mar 2027
+
+ Amaç: Oyun dünyası yaşasın: trendler değişsin, basın ve topluluk tepki versin, hikaye ilerlesin.
+
+ Yapılacaklar
+  1. Pazar trendleri: tür popülerliği yavaşça değişir (her 20–30 dk oyun süresinde bir). Inbox'a trend
+     raporu gelir. Ani değişim olmaz.
+  2. Beta testi seçeneği: biraz süre karşılığında geri bildirim ve hafif kalite artışı.
+  3. Basın ve topluluk: çıkışta yorumlar ve kurgusal sosyal medya akışı.
+  4. Hikaye dokümanı (İngilizce): Mentor, ilk yatırımcı, rakip kurucu. Ana olaylara bağlı 15–20 Inbox
+     mesajı.
+  5. Esprili sektör göndermeleri, gerçek şirket ve kişi adı yok.
+
+ Kabul kriterleri
+  ☐ Trend değişince en iyi tür değişiyor (simülasyonda).
+  ☐ Hikaye mesajları doğru olayda ve bir kez geliyor.
+  ☐ Metinlerde gerçek marka adı yok (kontrol listesi).
+ Uyduğu kurallar: Y7, Y9 · X12 · Teslim: Zip, hikaye dokümanı PDF'i
+
+
+ S19 — Şirket yönetimi + rakipler                                                   11 Mar 2027 – 20 Mar 2027
+
+ Amaç: Small Office sonrasında da anlamlı kararlar ve hedefler olsun.
+
+ Yapılacaklar
+  1. Bank: gelir-gider grafiği, nakit yakımı (burn rate), dayanma süresi (runway).
+  2. Company: şirket seviyesi, kilometre taşları, ofis bilgisi, istatistikler.
+  3. Yayıncı anlaşmaları: avans karşılığında gelir payı.
+  4. Inbox olayları: 2–3 seçenekli 15 olay (sunucu çöktü, kritik hata, teklif…).
+  5. 3 kurgusal rakip stüdyo: aynı türde çıkış yapınca satış bölünür. Company'de sıralama görünür.
+  6. Small Office sonrası için 10 yeni hedef (oyun sonu duvarına karşı).
+
+ Kabul kriterleri
+  ☐ Runway hesabı birim testinden geçiyor.
+  ☐ Her olay seçeneği test edildi.
+  ☐ Rakipler açıkken simülasyonda Small Office yine 5,5–6,5 saat aralığında.
+ Uyduğu kurallar: Y7 · X11 · Teslim: Zip, APK
+
+
+ S20 — Gelir modeli, gizlilik, bulut kayıt                                          21 Mar 2027 – 30 Mar 2027
+
+ Amaç: Oyun adil şekilde para kazansın, yasal şartları karşılasın ve kayıt kaybolmasın.
+
+ Yapılacaklar
+  1. Ödüllü reklam (isteğe bağlı, günde en fazla 5): 2 dk ×2 satış, kargo hızlandırma, aday yenileme.
+     Zorunlu reklam yok. Reklam yüklenmezse ödül yine verilir.
+  2. Kozmetik satın alma: dekor paketleri ve renk temaları, güç vermez. Satın almaları geri yükleme
+     (Restore purchases) olur.
+  3. Gizlilik: İngilizce ve Türkçe gizlilik politikası web sayfası, rıza ekranı (analitik ve reklam
+     kişiselleştirme). Çocuklara yönelik değil, hedef kitle 13+.
+  4. Analitik (Unity Analytics ya da GameAnalytics) ve çökme raporu.
+  5. Bulut kayıt: Google Play Games kayıtları (Android), Steam Cloud (PC), Game Center / iCloud
+     (iOS). Yerel yedek ve dışa aktarma kodu korunur.
+  6. Başarımlar (Play Games ve Steam).
+
+
+
+
+
+ Kabul kriterleri
+  ☐ Reklam izlemeyen oyuncu her içeriğe ulaşıyor. Reklam tempoyu en fazla %15 hızlandırıyor
+     (simülasyon).
+  ☐ Rıza vermeyen oyuncuda analitik kapalı.
+  ☐ Yeni cihazda bulut kayıttan devam ediliyor.
+  ☐ Satın alma geri yükleme çalışıyor.
+  ☐ Google Play Data safety formunun cevapları dokümanda hazır.
+ Uyduğu kurallar: Y8, Y10 · X1–X4 · Teslim: Zip, gizlilik politikası, Data safety cevap listesi
+
+
+ S21 — Kalite, performans, playtest                                                        31 Mar 2027 – 13 Nis 2027
+
+ Amaç: Oyun kapalı teste hazır olsun: hızlı, sağlam, anlaşılır.
+
+ Yapılacaklar
+  1. Performans: düşük (3 GB RAM Android), orta ve yüksek seviye cihazlar. Low ≥ 30 fps, High 60
+     fps, açılış ≤ 8 sn.
+  2. Kayıt güvenliği: atomik yazma, yedek, sürüm göçü testleri.
+  3. Erişilebilirlik: yazı boyutu, renk körlüğüne uygun durum renkleri, altyazı.
+  4. Ayarlar: ses, müzik, grafik, dil, bildirim, Tips, kaydı dışa aktarma.
+  5. Yerelleştirme altyapısı: tüm metinler bir tabloda, lansman İngilizce.
+  6. 5 kişilik playtest (sesli düşünme), huni analizi, düzeltmeler.
+  7. Hata turu: açık kritik hata kalmaz.
+
+ Kabul kriterleri
+  ☐ Playtestte 5 kişiden en az 4'ü yardımsız 2. oyuna başlıyor.
+  ☐ Tutorial'ın her adımında geçiş ≥ %90.
+  ☐ 2 saatlik kesintisiz oturumda çökme yok.
+  ☐ Düşük seviye cihazda Low ≥ 30 fps.
+ Uyduğu kurallar: Y11 · X10 · Teslim: Zip, release candidate APK, playtest raporu
+
+
+ S22 — Google Play yayını (Android)                                                         14 Nis 2027 – 4 May 2027
+
+ Amaç: Oyun Google Play'de herkese açık olsun.
+
+ Yapılacaklar
+  1. Hesap türü kararı: kişisel hesapta 12 testçi ve 14 gün kapalı test şart. Kuruluş hesabı bu şarttan
+     muaf ama D-U-N-S numarası gerekiyor (30 güne kadar sürebilir).
+  2. Build: AAB, Android 16 (API 36) hedef, ARM64, Play App Signing, sürüm 1.0.0.
+  3. Mağaza sayfası: 512×512 ikon, 1024×500 öne çıkan görsel, telefon ve tablet ekran görüntüleri,
+     İngilizce kısa ve uzun açıklama, isteğe bağlı tanıtım videosu.
+  4. App content: gizlilik politikası adresi, Data safety, reklam beyanı, IARC yaş derecelendirme
+     anketi, hedef kitle 13+.
+  5. Kapalı test: 20–25 testçi (12 şartı ve ayrılanlar için pay), 14 gün kesintisiz, geri bildirim formu,
+     haftalık sürüm.
+  6. Üretim erişimi başvurusu, ardından aşamalı yayın: %10 → %50 → %100.
+
+ Kabul kriterleri
+  ☐ Ön yayın raporunda (pre-launch report) kritik hata yok.
+  ☐ Kapalı testte çökme oranı < %0,5, donma (ANR) < %0,2 (Google eşikleri %1,09 ve %0,47).
+  ☐ Kapalı testte ertesi gün geri dönüş (D1) ≥ %30.
+  ☐ Üretim erişimi onaylandı ve oyun yayında.
+
+
+
+
+
+ Uyduğu kurallar: Y11 · Teslim: Mağaza sayfası, 1.0.0 AAB, yayın raporu
+
+
+ S23 — Steam yayını (PC)                                                      5 May 2027 – 18 May 2027
+
+ Amaç: Oyun Steam'de satışta olsun.
+
+ Yapılacaklar
+  1. Steamworks hesabı ve uygulama başına $100 ücret. Ücret S19'da ödenir, çünkü ödemeden
+     sonra yayın için 30 gün beklemek gerekiyor.
+  2. Mağaza sayfası: kapsül görseller, ekran görüntüleri ve zorunlu fragman. 'Coming Soon' sayfası
+     yayından en az 2 hafta önce (S21 sonunda) açılır.
+  3. PC sürümü: klavye ve fare, pencere ve tam ekran, çözünürlük seçimi, Steam Cloud, başarımlar,
+     Steam Deck uyumu.
+  4. Mağaza ve build incelemesi.
+
+ Kabul kriterleri
+  ☐ Build incelemesi onaylandı.
+  ☐ Steam Cloud iki bilgisayarda test edildi.
+  ☐ Steam Deck'te arayüz okunabilir.
+ Uyduğu kurallar: Y10 · Teslim: Steam sayfası, 1.0.0 PC build
+
+
+ S24 — App Store yayını (iOS)                                                  19 May 2027 – 1 Haz 2027
+
+ Amaç: Oyun App Store'da yayında olsun.
+
+ Yapılacaklar
+  1. Mac ve Xcode 26 gerekiyor: 28 Nisan 2026'dan beri iOS 26 SDK ile derleme şart. Mac yok; kiralık
+     bulut Mac ya da Mac mini kararı gerekiyor.
+  2. Apple Developer Program, App Store Connect, yeni yaş derecelendirme soruları, gizlilik etiketleri,
+     privacy manifest (Unity ve tüm SDK'lar).
+  3. TestFlight (iç ve dış test), ardından App Review.
+
+ Kabul kriterleri
+  ☐ TestFlight'ta en az 10 testçi oynadı.
+  ☐ App Review onayı alındı.
+ Uyduğu kurallar: Y10, Y11 · Teslim: App Store sayfası, 1.0.0 iOS build
+
+
+
+
+
+
+ 9. Yayın kontrol listeleri
+ Google Play
+  ☐ Yeni kişisel hesaplarda üretime çıkmadan önce en az 12 testçiyle 14 gün kesintisiz kapalı test
+     şart. Kuruluş hesapları bu şarttan muaf, ama D-U-N-S numarası gerekiyor.
+  ☐ Yeni uygulamalar 31 Ağustos 2026'dan beri Android 16 (API 36) hedeflemek zorunda.
+  ☐ Hiç veri toplamayan uygulamalar dahil herkes Data safety formunu doldurmak ve gizlilik
+     politikası bağlantısı vermek zorunda.
+  ☐ Kalite eşikleri: kullanıcının fark ettiği çökme oranı %1,09, donma (ANR) oranı %0,47. Bunların
+     üstünde Play görünürlüğü düşebilir. Bizim hedefimiz bu sayıların yarısının altı.
+  ☐ Geliştirici hesabı tek seferlik $25. IARC yaş anketi, reklam beyanı, hedef kitle, AAB ve Play App
+     Signing.
+
+ Steam
+  ☐ Uygulama başına $100 Steam Direct ücreti.
+  ☐ Ücret ödendikten sonra yayın için 30 gün bekleme süresi var.
+  ☐ Yayından en az 2 hafta önce herkese açık "Coming Soon" sayfası olmalı.
+  ☐ Fragman yayın için zorunlu. Mağaza sayfası ve build ayrı ayrı incelemeden geçer.
+
+ Apple App Store
+  ☐ 28 Nisan 2026'dan beri yüklenen iOS uygulamaları iOS 26 SDK ile (Xcode 26) derlenmek zorunda.
+     Bunun için Mac şart.
+  ☐ Yeni yaş derecelendirme soruları cevaplanmalı (31 Ocak 2026'dan beri).
+  ☐ Apple Developer Program üyeliği, gizlilik etiketleri, Unity ve SDK'ların privacy manifest dosyaları,
+     TestFlight testi.
+
+
+
+
+
+
+ 10. Başarı ölçütleri
+ Her ölçütün nereden ölçüleceği belli. Ben ya da sen değil, bu sayılar planın doğru olup olmadığını
+ söyleyecek.
+
+ Ölçüt                     Hedef                 Sektör referansı                                      Ölçüm
+
+ Tutorial adım geçişi      Her adımda ≥          —                                                     Oyun içi olay kaydı
+                           %90                                                                         (S10)
+
+ Çekirdek tur süresi       Medyan ≤ 4 dk         Değer ilk 5–15 dakikada anlaşılmalı                   Olay kaydı
+
+ Ertesi gün dönüş          ≥ %30                 Medyan ~%22, en iyi %10'luk dilim ~%40                Kapalı test ve analitik
+ (D1)                                            (GameAnalytics 2026)
+
+ 7. gün dönüş (D7)         ≥ %10                 Medyan ~%4, en iyi %10'luk dilim ~%12                 Analitik
+
+ Small Office'e varış      5,5–6,5 saat          Plan kararı                                           Simülasyon + analitik
+ (1x)
+
+ Çökme oranı               < %0,5                Google eşiği %1,09                                    Android vitals
+
+ Donma (ANR) oranı         < %0,2                Google eşiği %0,47                                    Android vitals
+
+ Kayıt kaybı               0 vaka                —                                                     Hata raporları, playtest
+
+ Playtest                  5 kişiden ≥ 4'ü       —                                                     S21 playtest raporu
+                           yardımsız 2.
+                           oyuna başlar
+
+
+
+ 11. Riskler
+ Risk                       Etkisi                   Önlem                                                          Ne zaman
+
+ Unity 6000.4.5f1'e         Derleme, paket ve        S10 başında sürüm sabitlenir, tam derleme ve build             S10
+ yükseltme                  build sorunları          testi yapılır
+
+ Mac yok                    iOS yayını gecikir       Bulut Mac kiralama ya da Mac mini kararı. Gerekirse            S20
+                                                     iOS yayın sonrasına kalır.
+
+ 12+ testçi                 Google Play yayını       S18'den itibaren 20–25 kişi toplanır, haftalık                 S18–S22
+ bulamamak                  gecikir                  güncelleme ile testçiler aktif tutulur
+
+ Sanat tutarsızlığı ve      Kalite düşer,            S17 başında stil rehberi, yeni RTX 5060 Ti ile üretim          S17
+ üretim süresi              takvim kayar
+
+ Kapsam büyümesi            Yayın kayar              Kural K1: yeni fikirler yayın sonrası listesine                Her sprint
+
+ Kayıt bozulması            Oyuncu kaybı, kötü       Atomik kayıt, yedek, göç testleri                              S21
+                            yorum
+
+ Düşük cihazda              Kötü yorum, Play         Low profil, üçgen ve draw call bütçeleri                       S14, S17,
+ performans                 görünürlüğü düşer                                                                       S21
+
+ Mağaza reddi               Yayın kayar              Gizlilik, yaş ve Data safety kontrol listeleri                 S20, S22
+
+ Ekonomi tahmini            Tempo bozulur            Simülasyon + kapalı test verisi, balance.json ile hızlı        S11, S22
+ yanlış                                              ayar
+
+
+
+
+
+
+ 12. Yayın sonrası yol haritası
+ Güncelleme                          İçerik
+
+ v1.1 (yayından ~4 hafta             Yatırımcılar ve tohum turu. Eşya kademeleri 7–10. Hata düzeltmeleri.
+ sonra)
+
+ v1.2                                İlk yeni sektör: Software Company. Yeni ofis evresi.
+
+ v1.3                                Kurucunun hayatı: ev, villa, network etkinlikleri. Türkçe dil desteği.
+
+ Sürekli                             Ayda bir küçük içerik güncellemesi: yeni eşyalar, olaylar, hedefler (Y12).
+ Yeni fikirler bu tabloya eklenir ve sprintlerin içine sokulmaz (kural K1).
+
+
+ 13. Senin kararın gereken konular
+  ☐ Google Play hesap türü: Kişisel hesap 12 testçi ve 14 gün kapalı test ister. Kuruluş hesabı bu
+     şarttan muaf ama D-U-N-S numarası gerekir. Mighthawk Studios resmi şirketse kuruluş hesabı
+     öneriyorum. Karar S18'den önce gerekli.
+  ☐ Steam fiyat modeli: Mobildeki model (ücretsiz + isteğe bağlı reklam + kozmetik) PC'de iyi
+     karşılanmayabilir. Öneri: Steam'de reklamsız, tek seferlik ücretli sürüm ($7.99–9.99). Karar
+     S20'den önce gerekli.
+  ☐ Unity sürümü: 6000.3 LTS'e dönmek mi, 6000.4.5'te kalmak mı? Uzun süreli destekli (LTS) bir
+     sürümde sabitlemeyi öneriyorum. Karar S10 başında gerekli.
+  ☐ Lansman dilleri: Sadece İngilizce mi, Türkçe de mi? Öneri: lansmanda İngilizce, Türkçe v1.3'te.
+  ☐ iOS için Mac: Bulut Mac kiralama mı, Mac mini mi? Karar S20'den önce gerekli.
+  ☐ Çalışma temposu: Takvim haftada 10–20 saate göre yapıldı. Tempo değişirse tarihler yeniden
+     hesaplanır.
+
+
+
+
+
+
+ 14. Kaynaklar
+ • Vaporlens — Game Dev Tycoon inceleme özeti
+ https://vaporlens.app/app/239820/game_dev_tycoon
+ • Steambase — Game Dev Tycoon (95/100, 44.917 inceleme)
+ https://steambase.io/games/game-dev-tycoon/reviews
+ • Metacritic — Game Dev Tycoon kullanıcı yorumları
+ https://legacy.prod.metacritic.com/game/pc/game-dev-tycoon/user-reviews
+ • Twinfinite — Mad Games Tycoon incelemesi
+ https://twinfinite.net/features/mad-games-tycoon-review/
+ • OpenCritic — Mad Games Tycoon eleştirmen yorumları
+ https://opencritic.com/game/3308/Game+Tycoon+2
+ • Steam — Mad Games Tycoon 2
+ https://store.steampowered.com/app/1342330
+ • TouchArcade — Tuber Simulator incelemesi
+ https://toucharcade.com/2016/10/04/pewdiepies-tuber-simulator-review/
+ • Gamezebo — Tuber Simulator incelemesi
+ https://www.gamezebo.com/reviews/pewdiepies-tuber-simulator-review-pewsnooze/
+ • Pixalate — Tuber Simulator COPPA incelemesi (isteğe bağlı reklamlar)
+ https://pixalate.com/blog/app-review-series-pewdiepies-tuber-simulator
+ • GameSpot — Game Dev Story kullanıcı incelemesi
+ https://www.gamespot.com/game-dev-story/user-reviews/2200-476893/
+ • Giant Bomb — Game Dev Story incelemesi
+ https://giantbomb.com/user-reviews/id/2283/lots-of-fun-little-replay-value
+ • Vaporlens — Game Dev Studio inceleme özeti
+ https://vaporlens.app/app/773580/game_dev_studio
+ • Steam — Startup Company
+ https://store.steampowered.com/app/606800/Startup_Company
+ • GameBrain — Idle Cult Empire yorum analizi (zorunlu reklam)
+ https://gamebrain.co/game/idle-cult-empire-evil-tycoon
+ • GameBrain — Idle Clickers: Money Tycoon (enerji + reklam)
+ https://gamebrain.co/game/idle-clickers-money-tycoon
+ • GameAnalytics 2026 retention özeti (InvestGame)
+ https://investgame.net/wp-content/uploads/2026/01/2026-01-20-Mobile_retention_benchmarks_2026.pdf
+ • Google Play — Yeni kişisel hesaplar için test şartları
+ https://support.google.com/googleplay/android-developer/answer/14151465?hl=en
+ • Google Play — Hedef API seviyesi şartları
+ https://support.google.com/googleplay/android-developer/answer/11926878?hl=en
+ • Google Play — Data safety bölümü
+ https://support.google.com/googleplay/android-developer/answer/10787469?hl=en
+ • Android vitals — kalite eşikleri
+ https://developer.android.com/vitals
+ • Steamworks — Onboarding (30 gün, 2 hafta Coming Soon)
+ https://partner.steamgames.com/doc/gettingstarted/onboarding
+ • Steamworks — Steam Direct ücreti
+ https://partner.steamgames.com/doc/gettingstarted/appfee
+ • Steamworks — Fragman zorunluluğu
+ https://partner.steamgames.com/doc/quickstart
+ • Apple — Gönderim şartları (iOS 26 SDK)
+ https://developer.apple.com/app-store/submitting
+ • Apple — Yaklaşan şartlar
+ https://developer.apple.com/support/upcoming-requirements/
+
+ Erişim tarihi: 4 Aralık 2026. Yorum özetleri üçüncü taraf analiz sitelerinden ve eleştiri yazılarından derlendi;
+ oyuncu görüşlerini temsil eder, kesin istatistik değildir.
+
+
+
+
+
