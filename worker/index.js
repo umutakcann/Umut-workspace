@@ -58,6 +58,6 @@ export default {async fetch(request,env){
   if(path.startsWith('/api/'))return await api(request,env);
   if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405});
   const item=ASSETS[path==='/'?'/index.html':path];if(!item)return new Response('Not found',{status:404});
-  return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(item.data),c=>c.charCodeAt(0)),{headers:{'Content-Type':item.type,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'}});
+  return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(item.data),c=>c.charCodeAt(0)),{headers:{'Content-Type':item.type,'Cache-Control':(path==='/'||path==='/index.html'||path==='/workspace-version.txt')?'no-store':'no-cache','X-Content-Type-Options':'nosniff'}});
  }catch(e){return json({error:'İşlem tamamlanamadı. Bağlantını kontrol edip tekrar dene.'},500);}
 }};
